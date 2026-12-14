@@ -1,0 +1,48 @@
+# Local credentials and signing material
+.private/
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+!.env.example
+
+# macOS, Xcode and editor state
+.DS_Store
+._*
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+.claude/
+.codex/
+.idea/
+.vscode/
+
+# Build products, distribution archives and local diagnostics
+.build/
+build/
+DerivedData/
+/output/
+/test_statusbar
+*.app/
+*.dSYM/
+*.xcarchive/
+*.xcresult/
+*.zip
+*.dmg
+*.pkg
+*.log
+__pycache__/
+*.pyc
+
+# Early local launch and diagnostic scripts (legacy DerivedData layout)
+/diagnose.sh
+/full_test.sh
+/start.sh
+/watch_log.sh
+# Legacy bootstrap overwrites the current project and app resources
+/create_project.sh

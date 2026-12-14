@@ -1,0 +1,38 @@
+name: MiniCalendar
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    macOS: "12.0"
+
+packages:
+  Tyme4Swift:
+    path: Vendor/Tyme4Swift
+
+targets:
+  MiniCalendar:
+    type: application
+    platform: macOS
+    sources:
+      - path: MiniCalendar
+        excludes:
+          - Resources/HolidayData
+      - path: MiniCalendar/Resources/HolidayData
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: Tyme4Swift
+    settings:
+      base:
+        PRODUCT_NAME: MiniCalendar
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MiniCalendar
+        INFOPLIST_FILE: MiniCalendar/Info.plist
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "12.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+      configs:
+        Release:
+          ARCHS: "arm64 x86_64"
+          ONLY_ACTIVE_ARCH: NO
