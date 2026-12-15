@@ -1,10 +1,16 @@
-# 橘猫日历（MiniCalendar）
+# <img src="MiniCalendar/Resources/Assets.xcassets/AppIcon.appiconset/icon_128x128.png" width="48" align="center" alt=""> 橘猫日历（MiniCalendar）
 
-轻量级 macOS 菜单栏日历，使用 SwiftUI + AppKit。当前版本 **1.6.4**（构建号 164），最低支持 macOS 12。
+在 Mac 菜单栏点一下日期，就能查看农历、节气和放假调休安排。选中假期中的任意一天，面板底部会显示假期起止日期和总天数。
 
-1.6.4 修复新版 Codex 内置程序迁移后无法读取用量的问题，同时兼容旧版布局；组件缺失时显示明确提示。
+**[下载橘猫日历 v1.6.4（ZIP）](https://github.com/xmzx000/MiniCalendar/releases/download/v1.6.4/MiniCalendar-1.6.4-Universal.zip)** · [版本说明与安装指南](https://github.com/xmzx000/MiniCalendar/releases/tag/v1.6.4) · macOS 12+ · Intel 和 Apple 芯片
 
-应用图标采用「趴猫日历」：简洁橘猫、奶油白嘴套与白爪尖。原图、透明母版及导出说明位于 `DesignAssets/AppIcon/`，已提供全部 macOS 图标尺寸。图标内的“31”为固定图形；菜单栏继续显示实时日期，不受应用图标替换影响。
+<p align="center">
+  <a href="docs/screenshots/paper-light.png"><img src="docs/screenshots/paper-light.png" width="46%" alt="浅色纸感主题，2027 年 2 月春节假期与补班标记"></a>
+  &nbsp;
+  <a href="docs/screenshots/graphite-dark.png"><img src="docs/screenshots/graphite-dark.png" width="46%" alt="深色石墨主题，2027 年 10 月国庆假期和当日宜忌"></a>
+</p>
+
+<p align="center">浅色纸感 · 2027 年春节　｜　深色石墨 · 2027 年国庆节</p>
 
 ## 功能
 
@@ -52,6 +58,8 @@
 接口与口径依据：[Claude Code 成本与用量文档](https://code.claude.com/docs/en/costs)、[Claude Code 状态栏文档](https://code.claude.com/docs/en/statusline)。
 
 ## 构建与运行
+
+项目使用 SwiftUI 和 AppKit。当前版本为 1.6.4（构建号 164）。应用图标的母版和导出说明见[图标资源](DesignAssets/AppIcon/README.md)。图标上的“31”为固定图案，菜单栏图标显示当天日期。
 
 用 Xcode 打开 `MiniCalendar.xcodeproj`，选择 MiniCalendar / My Mac 后运行。
 
