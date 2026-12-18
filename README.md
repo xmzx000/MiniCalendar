@@ -2,7 +2,9 @@
 
 在 Mac 菜单栏点一下日期，查看农历、节气和放假调休安排。
 
-**[下载橘猫日历 v1.6.4（ZIP）](https://github.com/xmzx000/MiniCalendar/releases/download/v1.6.4/MiniCalendar-1.6.4-Universal.zip)** · [版本说明与安装指南](https://github.com/xmzx000/MiniCalendar/releases/tag/v1.6.4) · macOS 12 及以上 · Intel 和 Apple 芯片
+**[下载橘猫日历 v1.6.4（DMG）](https://github.com/xmzx000/MiniCalendar/releases/download/v1.6.4/MiniCalendar-1.6.4-Universal.dmg)** · [备用下载（ZIP）](https://github.com/xmzx000/MiniCalendar/releases/download/v1.6.4/MiniCalendar-1.6.4-Universal.zip) · [版本说明](https://github.com/xmzx000/MiniCalendar/releases/tag/v1.6.4)
+
+支持 macOS 12 及以上版本，Intel 和 Apple 芯片的 Mac 共用同一安装包。
 
 <p align="center">
   <a href="docs/screenshots/paper-light.png"><img src="docs/screenshots/paper-light.png" width="46%" alt="浅色纸感主题，2027 年 2 月春节假期与补班标记"></a>
@@ -14,7 +16,9 @@
 
 ## 安装与使用
 
-解压后将 `MiniCalendar.app` 拖入「应用程序」并打开。**点击菜单栏日期**打开月历，**右键点击日期**设置主题、提醒和每周起始日。
+双击 DMG，将左侧的日历图标拖到右侧的「应用程序」文件夹。若下载的是 ZIP，解压后将 `MiniCalendar.app` 拖入「应用程序」。
+
+从「应用程序」打开橘猫日历。**点击菜单栏日期**打开月历，**右键点击日期**设置主题、提醒和每周起始日。
 
 > v1.6.4 使用本地临时签名，未经 Apple 公证。首次打开时，macOS 可能提示无法验证开发者。
 
