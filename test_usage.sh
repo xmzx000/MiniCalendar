@@ -8,5 +8,6 @@ swiftc -module-cache-path "$TEST_DIR/cache" \
   MiniCalendar/Models/CodexUsage.swift \
   MiniCalendar/Services/LocalCodexTokenReader.swift \
   MiniCalendar/Services/CodexRPCClient.swift \
+  MiniCalendar/Services/AntigravityUsageService.swift Tests/AntigravityTests.swift \
   Tests/UsageTests.swift -o "$TEST_DIR/usage-tests"
 "$TEST_DIR/usage-tests"

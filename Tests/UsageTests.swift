@@ -3,6 +3,7 @@ import Foundation
 @main
 struct UsageTests {
     static func main() async throws {
+        try AntigravityTests.run()
         let decoder = JSONDecoder()
         let rateData = Data(#"{"rateLimits":{"limitId":"other","primary":{"usedPercent":90}},"rateLimitsByLimitId":{"codex":{"primary":{"usedPercent":25,"windowDurationMins":10080},"secondary":{"usedPercent":105,"windowDurationMins":300}}}}"#.utf8)
         let rates = try decoder.decode(CodexRateResponse.self, from: rateData)

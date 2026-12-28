@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 struct CalendarPopoverView: View {
@@ -14,6 +15,7 @@ struct CalendarPopoverView: View {
     @AppStorage(TokenUsagePreference.defaultsKey) private var showTokenUsage = false
     @ObservedObject var usage: CodexUsageService = .shared
     @ObservedObject var claudeUsage: ClaudeCodeUsageService = .shared
+    @ObservedObject var antigravity: AntigravityUsageService
     var refreshUsage = true
     private let clock = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
 
@@ -22,13 +24,14 @@ struct CalendarPopoverView: View {
     private let calendarService = CalendarService.shared
 
     @MainActor init(usage: CodexUsageService? = nil, claudeUsage: ClaudeCodeUsageService? = nil,
-         refreshUsage: Bool = true,
+         antigravity: AntigravityUsageService? = nil, refreshUsage: Bool = true,
          popover: NSPopover? = nil, initialDate: Date? = nil) {
         let date = initialDate ?? Date()
         _currentMonth = State(initialValue: date)
         _selectedDate = State(initialValue: date)
         self.usage = usage ?? .shared
         self.claudeUsage = claudeUsage ?? .shared
+        self.antigravity = antigravity ?? .shared
         self.refreshUsage = refreshUsage
         self.popover = popover
     }
@@ -67,8 +70,8 @@ struct CalendarPopoverView: View {
             .padding(.vertical, 14)
             .id(currentMonth.monthYearString + clockDate.dateString)
 
-            if showTokenUsage && (usage.isInstalled || claudeUsage.isInstalled) {
-                TokenUsageView(codex: usage, claude: claudeUsage)
+            if showTokenUsage && (usage.isInstalled || claudeUsage.isInstalled || antigravity.isInstalled) {
+                TokenUsageView(codex: usage, claude: claudeUsage, antigravity: antigravity)
                 .padding(.horizontal, 20)
                 .padding(.bottom, 14)
             }
@@ -89,7 +92,7 @@ struct CalendarPopoverView: View {
         .background(GlassPanelBackground())
         .modifier(PopoverContentSizeObserver(
             popover: popover,
-            revision: "\(month.year)-\(selectedDate.dateString)-\(holidayDataRevision)-\(showTokenUsage)-\(usage.isInstalled)-\(claudeUsage.isInstalled)-\(usage.snapshot.windows.count)-\(usage.statusText)-\(claudeUsage.statusText)"
+            revision: "\(month.year)-\(selectedDate.dateString)-\(holidayDataRevision)-\(showTokenUsage)-\(usage.isInstalled)-\(claudeUsage.isInstalled)-\(usage.snapshot.windows.count)-\(usage.statusText)-\(claudeUsage.statusText)-\(antigravity.isInstalled)-\(antigravity.statusText)"
         ))
         .background(PopoverFocusAnchor { backwards in
             if backwards { footerFocusRequest += 1 }
@@ -119,8 +122,10 @@ struct CalendarPopoverView: View {
     }
 
     private func refreshAllUsage() async {
-        await usage.refresh()
-        await claudeUsage.refresh()
+        async let codex: Void = usage.refresh()
+        async let claude: Void = claudeUsage.refresh()
+        async let google: Void = antigravity.refresh()
+        _ = await (codex, claude, google)
     }
 
     private func refreshClock(now: Date = Date()) {

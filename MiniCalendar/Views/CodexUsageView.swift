@@ -112,31 +112,44 @@ struct CodexUsageView: View {
 }
 
 private enum TokenUsageProvider: String {
-    case codex
-    case claude
+    case codex = "Codex"
+    case claude = "Claude Code"
+    case antigravity = "Antigravity"
 
-    var title: String { self == .codex ? "Codex" : "Claude Code" }
-    var symbol: String { self == .codex ? "terminal" : "sparkles" }
+    var title: String { rawValue }
+    var symbol: String {
+        switch self {
+        case .codex: return "terminal"
+        case .claude: return "sparkles"
+        case .antigravity: return "triangle"
+        }
+    }
 }
 
-/// Keeps the calendar compact: if both tools are installed, the provider buttons switch
-/// the contents inside one card instead of stacking two full cards vertically.
 struct TokenUsageView: View {
     @ThemeColors private var palette
     @ObservedObject var codex: CodexUsageService
     @ObservedObject var claude: ClaudeCodeUsageService
-    @State private var selected: TokenUsageProvider
+    @ObservedObject var antigravity: AntigravityUsageService
+    @AppStorage("usage.selectedProvider") private var preferred = TokenUsageProvider.codex.rawValue
+    @AppStorage("usage.antigravityModel") private var preferredModel = ""
 
-    init(codex: CodexUsageService, claude: ClaudeCodeUsageService) {
-        self.codex = codex
-        self.claude = claude
-        _selected = State(initialValue: codex.isInstalled ? .codex : .claude)
+    private var providers: [TokenUsageProvider] {
+        var result: [TokenUsageProvider] = []
+        if codex.isInstalled { result.append(.codex) }
+        if claude.isInstalled { result.append(.claude) }
+        if antigravity.isInstalled { result.append(.antigravity) }
+        return result
+    }
+
+    private var selected: TokenUsageProvider {
+        providers.first { $0.rawValue == preferred } ?? providers.first ?? .codex
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
             HStack(spacing: 6) {
-                Text("Token 用量")
+                Text(providers.count == 3 ? "用量" : "Token 用量")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundColor(palette.foreground)
                 providerSelector
@@ -145,6 +158,8 @@ struct TokenUsageView: View {
                     Text(updatedAt, style: .time)
                         .font(.system(size: 9))
                         .foregroundColor(palette.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
                 Button(action: refreshSelectedProvider) {
                     Image(systemName: "arrow.clockwise")
@@ -158,26 +173,37 @@ struct TokenUsageView: View {
                 .help("刷新 \(selected.title) 使用量")
                 .accessibilityLabel("刷新 \(selected.title) 使用量")
             }
+            .frame(height: 22)
 
-            if selected == .codex { codexMetrics } else { claudeMetrics }
+            // Reserve the space used by Codex's progress bars for every provider.
+            Group {
+                switch selected {
+                case .codex: codexMetrics
+                case .claude: claudeMetrics
+                case .antigravity: antigravityMetrics
+                }
+            }
+            .frame(height: 47, alignment: .top)
 
-            Text(isRefreshing ? "正在更新…" : statusText)
+            let message = isRefreshing ? "正在更新…" : statusText
+            Text(message)
                 .font(.system(size: 9))
                 .foregroundColor(palette.secondary)
-                .lineLimit(2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .frame(height: 11)
+                .help(message)
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
         .background(RoundedRectangle(cornerRadius: 12).fill(palette.surface)
             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(palette.border, lineWidth: 0.5)))
-        .onChange(of: installationSignature) { _ in normalizeSelection() }
     }
 
     @ViewBuilder private var providerSelector: some View {
-        if codex.isInstalled && claude.isInstalled {
+        if providers.count > 1 {
             HStack(spacing: 2) {
-                providerButton(.codex)
-                providerButton(.claude)
+                ForEach(providers, id: \.self) { providerButton($0) }
             }
             .padding(2)
             .background(Capsule().fill(palette.secondary.opacity(0.10)))
@@ -192,10 +218,11 @@ struct TokenUsageView: View {
 
     private func providerButton(_ provider: TokenUsageProvider) -> some View {
         Button {
-            selected = provider
+            preferred = provider.rawValue
         } label: {
             Text(provider.title)
-                .font(.system(size: 9, weight: selected == provider ? .semibold : .regular))
+                .font(.system(size: 9, weight: .medium))
+                .lineLimit(1)
                 .foregroundColor(selected == provider ? palette.foreground : palette.secondary)
                 .padding(.horizontal, 6)
                 .frame(height: 18)
@@ -244,6 +271,68 @@ struct TokenUsageView: View {
         }
     }
 
+    private var antigravityMetrics: some View {
+        let quotas = antigravity.quotas
+        let current = quotas.first { $0.model == preferredModel } ?? quotas.first
+        return HStack(alignment: .top, spacing: 10) {
+            VStack(alignment: .leading, spacing: 5) {
+                if let current {
+                    Menu {
+                        ForEach(quotas, id: \.model) { quota in
+                            Button {
+                                preferredModel = quota.model
+                            } label: {
+                                let text = "\(quota.model)  ·  \(quota.percentage)"
+                                if current.model == quota.model {
+                                    Label(text, systemImage: "checkmark")
+                                } else { Text(text) }
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 3) {
+                            Text(current.model).lineLimit(1).minimumScaleFactor(0.8)
+                            Image(systemName: "chevron.down").font(.system(size: 8))
+                        }
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundColor(palette.foreground)
+                    }
+                    .menuStyle(.borderlessButton)
+                    .menuIndicator(.hidden)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .help("查看各模型的剩余额度")
+                } else {
+                    Text("模型额度剩余").font(.system(size: 9)).foregroundColor(palette.secondary)
+                }
+                HStack(spacing: 8) {
+                    Text(current?.percentage ?? "—")
+                        .font(.system(size: 20, weight: .semibold, design: .rounded))
+                        .foregroundColor(palette.foreground)
+                    if let current {
+                        GeometryReader { geometry in
+                            Capsule().fill(palette.secondary.opacity(0.12))
+                                .overlay(alignment: .leading) {
+                                    Capsule().fill(current.remaining <= 0.1 ? palette.warning : palette.progress)
+                                        .frame(width: geometry.size.width * current.remaining)
+                                }
+                        }.frame(height: 4)
+                    }
+                }
+            }.frame(maxWidth: .infinity, alignment: .leading)
+            separator
+            VStack(alignment: .leading, spacing: 5) {
+                Text("预计重置").font(.system(size: 9)).foregroundColor(palette.secondary)
+                if let reset = current?.reset {
+                    Text(reset, format: .dateTime.month(.twoDigits).day(.twoDigits).hour().minute())
+                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .lineLimit(1).minimumScaleFactor(0.75)
+                        .help(AppDateFormatting.dateTimeString(from: reset))
+                } else { Text("—") }
+            }
+            .foregroundColor(palette.foreground)
+            .frame(width: 130, alignment: .leading)
+        }
+    }
+
     private var separator: some View {
         Rectangle().fill(palette.separator).frame(width: 1, height: 37)
     }
@@ -265,20 +354,28 @@ struct TokenUsageView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var installationSignature: String {
-        "\(codex.isInstalled)-\(claude.isInstalled)"
-    }
-
     private var updatedAt: Date? {
-        selected == .codex ? codex.snapshot.updatedAt : claude.snapshot.updatedAt
+        switch selected {
+        case .codex: return codex.snapshot.updatedAt
+        case .claude: return claude.snapshot.updatedAt
+        case .antigravity: return antigravity.updatedAt
+        }
     }
 
     private var isRefreshing: Bool {
-        selected == .codex ? codex.isRefreshing : claude.isRefreshing
+        switch selected {
+        case .codex: return codex.isRefreshing
+        case .claude: return claude.isRefreshing
+        case .antigravity: return antigravity.isRefreshing
+        }
     }
 
     private var statusText: String {
-        selected == .codex ? codex.statusText : claude.statusText
+        switch selected {
+        case .codex: return codex.statusText
+        case .claude: return claude.statusText
+        case .antigravity: return antigravity.statusText
+        }
     }
 
     private var validCodexTokens: Int64? {
@@ -316,15 +413,13 @@ struct TokenUsageView: View {
         return String(tokens)
     }
 
-    private func normalizeSelection() {
-        if selected == .codex, !codex.isInstalled, claude.isInstalled { selected = .claude }
-        if selected == .claude, !claude.isInstalled, codex.isInstalled { selected = .codex }
-    }
-
     private func refreshSelectedProvider() {
         Task {
-            if selected == .codex { await codex.refresh(force: true) }
-            else { await claude.refresh(force: true) }
+            switch selected {
+            case .codex: await codex.refresh(force: true)
+            case .claude: await claude.refresh(force: true)
+            case .antigravity: await antigravity.refresh(force: true)
+            }
         }
     }
 }

@@ -6,7 +6,7 @@ enum HolidayDataUpdateConfiguration {
     static let minimumRevision = 1
     // EdgeOne 作为主源，GitHub Raw 作为备用源。
     static let endpoints: [URL] = [
-        URL(string: "https://minicalendar-holiday-data.edgeone.dev/")!,
+        DistributionHost.root,
         URL(string: "https://raw.githubusercontent.com/xmzx000/minicalendar-holiday-data/main/")!
     ]
     static let publicKeyBase64 = "ZxixnbdpcuszkIZYvfqiqgrPgqosM5Fa1kLgZKSJD+4="

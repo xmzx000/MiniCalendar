@@ -27,6 +27,8 @@ python3 scripts/generate_holiday_distribution.py --revision "递增版本" --dat
 
 把 `HolidayDataDistribution` 的公开内容提交到 [GitHub 数据仓库](https://github.com/xmzx000/minicalendar-holiday-data) 的 `main` 分支后，EdgeOne 会自动重新部署，现有应用无需重新安装即可获取新年度。
 
+同一站点的 `/updates/` 用于[应用更新](development.md#应用更新与签名)。合并节假日数据时请保留该目录和站点配置。`edgeone.json` 中的更新缓存规则只匹配应用更新路径。
+
 > 签名私钥只保存在本机 `.private/holiday-update-ed25519.pem`，不得上传、提交或打包进应用。
 
 ## 客户端更新与校验

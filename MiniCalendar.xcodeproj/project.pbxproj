@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+        E1B300000000000000000001 /* Sparkle.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1B300000000000000000002 /* Sparkle.framework */; };
+        E1B300000000000000000003 /* Sparkle.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E1B300000000000000000002 /* Sparkle.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+        E1B400000000000000000001 /* DistributionHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B400000000000000000002 /* DistributionHost.swift */; };
+        E1B500000000000000000001 /* AppUpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B500000000000000000002 /* AppUpdateService.swift */; };
+        E1B200000000000000000001 /* AntigravityUsageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B200000000000000000002 /* AntigravityUsageService.swift */; };
         D1B200000000000000000001 /* HolidayDataUpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B200000000000000000002 /* HolidayDataUpdateService.swift */; };
         C1B200000000000000000005 /* HolidayNotificationMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B200000000000000000006 /* HolidayNotificationMenu.swift */; };
         C1B200000000000000000003 /* HolidayNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B200000000000000000004 /* HolidayNotificationService.swift */; };
@@ -41,7 +46,23 @@
 		296EFE1EA1C1FE1D06D57B2F /* CalendarTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3B797D6B6AA692254FDDD5 /* CalendarTheme.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+        E1B300000000000000000004 /* Embed Frameworks */ = {
+            isa = PBXCopyFilesBuildPhase;
+            buildActionMask = 2147483647;
+            dstPath = "";
+            dstSubfolderSpec = 10;
+            files = (E1B300000000000000000003 /* Sparkle.framework in Embed Frameworks */,);
+            name = "Embed Frameworks";
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+        E1B300000000000000000002 /* Sparkle.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Sparkle.framework; path = Vendor/Sparkle/Sparkle.framework; sourceTree = SOURCE_ROOT; };
+        E1B400000000000000000002 /* DistributionHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistributionHost.swift; sourceTree = "<group>"; };
+        E1B500000000000000000002 /* AppUpdateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateService.swift; sourceTree = "<group>"; };
+        E1B200000000000000000002 /* AntigravityUsageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntigravityUsageService.swift; sourceTree = "<group>"; };
         D1B200000000000000000002 /* HolidayDataUpdateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayDataUpdateService.swift; sourceTree = "<group>"; };
         C1B200000000000000000006 /* HolidayNotificationMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayNotificationMenu.swift; sourceTree = "<group>"; };
         C1B200000000000000000004 /* HolidayNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayNotificationService.swift; sourceTree = "<group>"; };
@@ -81,7 +102,7 @@
         A1B200000000000000000004 /* Frameworks */ = {
             isa = PBXFrameworksBuildPhase;
             buildActionMask = 2147483647;
-            files = (A1B200000000000000000001 /* Tyme4Swift in Frameworks */,);
+            files = (E1B300000000000000000001 /* Sparkle.framework in Frameworks */, A1B200000000000000000001 /* Tyme4Swift in Frameworks */,);
             runOnlyForDeploymentPostprocessing = 0;
         };
 /* End PBXFrameworksBuildPhase section */
@@ -119,6 +140,9 @@
 		5D80C8A2B7C8A27B4BAB1D60 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+                E1B400000000000000000002 /* DistributionHost.swift */,
+                E1B500000000000000000002 /* AppUpdateService.swift */,
+                E1B200000000000000000002 /* AntigravityUsageService.swift */,
                 D1B200000000000000000002 /* HolidayDataUpdateService.swift */,
                 C1B200000000000000000004 /* HolidayNotificationService.swift */,
                 C1B200000000000000000002 /* HolidayReminderPlan.swift */,
@@ -179,6 +203,7 @@
 			children = (
 				6982FD963FA886EA95E8FCE3 /* MiniCalendar */,
 				322E1DDCB14CFCC320A37631 /* Products */,
+                E1B300000000000000000002 /* Sparkle.framework */,
 			);
 			sourceTree = "<group>";
 		};
@@ -192,6 +217,7 @@
 				D95D8A4D4177EDE6FD341C1C /* Sources */,
                 A1B200000000000000000004 /* Frameworks */,
 				9EEF84BA6669A96D42188091 /* Resources */,
+                E1B300000000000000000004 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -258,6 +284,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+                E1B400000000000000000001 /* DistributionHost.swift in Sources */,
+                E1B500000000000000000001 /* AppUpdateService.swift in Sources */,
+                E1B200000000000000000001 /* AntigravityUsageService.swift in Sources */,
                 D1B200000000000000000001 /* HolidayDataUpdateService.swift in Sources */,
                 C1B200000000000000000005 /* HolidayNotificationMenu.swift in Sources */,
                 C1B200000000000000000003 /* HolidayNotificationService.swift in Sources */,
@@ -311,9 +340,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = "$(MC_ENTITLEMENTS_$(CODE_SIGN_IDENTITY:identifier))";
+				MC_ENTITLEMENTS__ = "Config/AdHoc.entitlements";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
+				FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(PROJECT_DIR)/Vendor/Sparkle");
 				INFOPLIST_FILE = MiniCalendar/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -387,11 +419,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = "arm64 x86_64";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = "$(MC_ENTITLEMENTS_$(CODE_SIGN_IDENTITY:identifier))";
+				MC_ENTITLEMENTS__ = "Config/AdHoc.entitlements";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
+				FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(PROJECT_DIR)/Vendor/Sparkle");
 				INFOPLIST_FILE = MiniCalendar/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

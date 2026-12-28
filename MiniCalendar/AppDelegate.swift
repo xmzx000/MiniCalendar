@@ -10,6 +10,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var dateTimer: Timer?
     lazy var holidayNotifications = HolidayNotificationService(center: SystemHolidayNotificationCenter())
     lazy var holidayDataUpdates = HolidayDataUpdateService()
+    private var updates: AppUpdateService?
     private var pendingNotificationDate: Date?
     private var hasStartedNotifications = false
 
@@ -27,6 +28,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // 设置为 accessory 模式，隐藏 Dock 图标
         NSApp.setActivationPolicy(.accessory)
         NSApp.appearance = AppAppearance.saved.nsAppearance
+
+        updates = AppUpdateService()
+        updates?.start()
 
         // 创建 Popover
         popover = NSPopover()
@@ -223,9 +227,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // 分割线
         menu.addItem(NSMenuItem.separator())
 
+        let check = NSMenuItem(title: "检查应用更新…", action: #selector(checkForAppUpdates), keyEquivalent: "")
+        check.target = self
+        menu.addItem(check)
+        let automatic = NSMenuItem(title: "自动检查应用更新", action: #selector(toggleAutomaticUpdates), keyEquivalent: "")
+        automatic.target = self
+        automatic.state = (updates?.updater.automaticallyChecksForUpdates ?? true) ? .on : .off
+        menu.addItem(automatic)
+
         // 版本号（不可点击，动态读取）
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-        let versionItem = NSMenuItem(title: "版本 \(version)", action: nil, keyEquivalent: "")
+        let versionItem = NSMenuItem(title: updates?.versionTitle ?? "当前版本 \(version)", action: nil, keyEquivalent: "")
         versionItem.isEnabled = false
         menu.addItem(versionItem)
 
@@ -235,6 +247,15 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(quitItem)
 
         return menu
+    }
+
+    @objc private func checkForAppUpdates() {
+        NSApp.activate(ignoringOtherApps: true)
+        updates?.checkNow()
+    }
+
+    @objc private func toggleAutomaticUpdates() {
+        updates?.updater.automaticallyChecksForUpdates.toggle()
     }
 
     func menuDidClose(_ menu: NSMenu) {

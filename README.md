@@ -2,7 +2,7 @@
 
 在 Mac 菜单栏点一下日期，查看农历、节气和放假调休安排。
 
-**[下载橘猫日历 v1.6.4（DMG）](https://github.com/xmzx000/MiniCalendar/releases/download/v1.6.4/MiniCalendar-1.6.4-Universal.dmg)** · [备用下载（ZIP）](https://github.com/xmzx000/MiniCalendar/releases/download/v1.6.4/MiniCalendar-1.6.4-Universal.zip) · [版本说明](https://github.com/xmzx000/MiniCalendar/releases/tag/v1.6.4)
+**[下载橘猫日历 v1.7.0（DMG）](https://github.com/xmzx000/MiniCalendar/releases/download/v1.7.0/MiniCalendar-1.7.0-Universal.dmg)** · [备用下载（ZIP）](https://github.com/xmzx000/MiniCalendar/releases/download/v1.7.0/MiniCalendar-1.7.0-Universal.zip) · [版本说明](https://github.com/xmzx000/MiniCalendar/releases/tag/v1.7.0)
 
 支持 macOS 12 及以上版本，Intel 和 Apple 芯片的 Mac 共用同一安装包。
 
@@ -20,7 +20,7 @@
 
 从「应用程序」打开橘猫日历。**点击菜单栏日期**打开月历，**右键点击日期**设置主题、提醒和每周起始日。
 
-> v1.6.4 使用本地临时签名，未经 Apple 公证。首次打开时，macOS 可能提示无法验证开发者。
+> v1.7.0 使用本地临时签名，未经 Apple 公证。首次打开时，macOS 可能提示无法验证开发者。
 
 ## 常用功能
 
@@ -43,14 +43,19 @@
 
 ## Token 用量
 
-此功能默认关闭。右键勾选「显示 Token 用量」后，月历下方会显示已安装工具的用量。两者都安装时，可在卡片中切换。
+此功能默认关闭。右键勾选「显示 Token 用量」后，月历下方会显示已安装工具的用量。安装多个工具时，可在同一张卡片中切换。
 
 | 工具 | 可以查看的用量 |
 | --- | --- |
 | Codex 桌面版 | 账户剩余额度和今日 Token 用量。当天统计尚未返回时，显示本机估算值。 |
 | Claude Code 命令行工具 | 根据本机记录估算今日 Token 用量。订阅额度请在 Claude Code 中运行 `/usage` 查看。 |
+| Antigravity 桌面版（v1.7.0 起） | 打开并登录 Antigravity，点击卡片中的模型名称切换模型，查看剩余额度和预计重置时间。 |
 
 无需填写 API Key。日历不保存对话正文，本机估算不含其他设备的用量。关闭后停止刷新并隐藏卡片。
+
+## 应用更新
+
+从 v1.7.0 起，日历默认每天检查一次新版，安装前会请你确认。右键菜单会显示当前版本和已发现的新版，也可以手动「检查应用更新…」或关闭「自动检查应用更新」。v1.6.4 及更早版本需先手动升级。
 
 ## 节假日数据
 

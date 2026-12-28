@@ -6,7 +6,7 @@
 
 ## 构建与运行
 
-项目使用 SwiftUI 和 AppKit。当前版本为 1.6.4（构建号 164）。应用图标的母版和导出说明见[图标资源](../DesignAssets/AppIcon/README.md)。图标上的“31”为固定图案，菜单栏图标显示当天日期。
+项目使用 SwiftUI 和 AppKit。当前源码版本为 1.7.0（构建号 170）。应用图标的母版和导出说明见[图标资源](../DesignAssets/AppIcon/README.md)。图标上的“31”为固定图案，菜单栏图标显示当天日期。
 
 用 Xcode 打开 `MiniCalendar.xcodeproj`，选择 MiniCalendar / My Mac 后运行。
 
@@ -19,15 +19,33 @@ xcodebuild -project MiniCalendar.xcodeproj -scheme MiniCalendar \
 open .build/Build/Products/Release/MiniCalendar.app
 ```
 
-源码仓库包含 Xcode 工程、本地 Swift 依赖、图标母版、测试和公开的节假日签名数据。克隆后可直接按上面的命令构建，无需签名私钥。只有发布新的节假日数据时才需要维护者单独保管的私钥。
+源码仓库包含 Xcode 工程、本地 Swift 依赖、图标母版、测试和公开的节假日签名数据。克隆后可直接按上面的命令构建，无需签名私钥。发布应用更新和节假日数据各自使用独立的签名密钥。
 
 本机交付目录 `output/` 和编译产物由 Git 忽略。运行新版本前应从旧版菜单退出，避免出现两个图标。开发构建不包含 Apple 公证。
+
+## 应用更新与签名
+
+应用使用 [Sparkle 2.11.1](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.1)。默认每 24 小时检查一次，右键菜单可关闭或手动检查。后台检查失败不弹窗，安装前需用户确认。菜单显示当前版本和已发现的可用版本。v1.6.4 及以前的用户需先手动升级。
+
+应用先读取 EdgeOne 的 `/updates/appcast.xml`，再从同站点的版本目录下载 ZIP。主源请求失败或清单验签失败时，改用 GitHub 最新正式 Release。下载失败后，只有备用清单中的版本、构建号、长度和签名都与已确认的包一致，才沿用本次确认。两个来源均需提供签名清单和签名 ZIP。未发布清单时无法在线检查。
+
+应用和节假日数据共用 [DistributionHost.root](../MiniCalendar/Services/DistributionHost.swift)。正式使用前建议在现有 Pages 项目绑定自有域名，确认节假日和更新路径均可访问，再修改此处的 HTTPS 根地址并重新构建。已装版本仍使用原地址。平台域名受[访问区域和预览链接时效](https://edgeone.ai/zh/document/160427672892563456)限制。
+
+使用 `CODE_SIGN_IDENTITY=-` 时，本机临时签名没有 Team ID。仅此配置通过 `Config/AdHoc.entitlements` 放宽库验证以加载 Sparkle。公开分发建议使用 Developer ID Application 为应用和嵌入框架签名并完成 Apple 公证。Sparkle 签名只用于更新校验。
+
+1. 在 `MiniCalendar/Info.plist` 中递增版本号和构建号，按上文构建 Release。
+2. 使用 [Sparkle 官方发行包](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.1) 中的工具，将 `SPARKLE_BIN` 设为解压后的 `bin` 绝对路径。执行 `bash scripts/package_update.sh`。工具从本机钥匙串使用账户 `MiniCalendar-xmzx000` 的密钥，核对应用公钥、签名与双架构，生成并验证 ZIP 和清单。脚本不会发布文件。
+3. 运行 `bash test_app_update.sh output/updates/对应目录/appcast.xml`，在回环地址验证版本判断、401、损坏清单、双源离线、下载回退和备用 ZIP 签名。测试程序不执行安装。
+4. 发布时把同一次生成的 ZIP 和 `appcast.xml` 一并添加到对应的 `v版本号` GitHub Release，再设为最新正式版。签名后不得修改文件或重新压缩 ZIP。
+5. 将同一输出目录内的 `edgeone/` 内容合并到已有 Pages 数据仓库根目录，保留节假日文件、旧版本包和已有站点配置。可将手动安装用的 DMG 放入同一版本目录。`edgeone.json` 将清单边缘缓存设为 5 分钟，`/updates/v*` 下的版本文件设为 30 天。已发布的版本路径不能复用。发布后核对两处的清单和 ZIP 字节一致。
+
+签名私钥需由维护者单独安全备份，不能提交到仓库。其他人编译和接收更新不需要私钥。独立发行的分支应更换更新地址、签名账户、公钥和应用标识。
 
 ## 项目结构
 
 - `AppDelegate.swift`：菜单栏、面板生命周期、外观菜单、自启动。
-- `Views/`：月历、日期格、详情、玻璃背景、Codex / Claude Code 用量卡片。
-- `Services/`：日历生成、农历、节气、节假日、Codex 接口，以及 Codex / Claude Code 本机统计。
+- `Views/`：月历、日期格、详情、玻璃背景、Codex / Claude Code / Antigravity 用量卡片。
+- `Services/`：日历生成、农历、节气、节假日、Codex 接口，Antigravity 本机额度查询，以及 Codex / Claude Code 本机统计。
 - `Models/`：月历、单日与用量数据。
 - `Utilities/`：外观选项、颜色和日期工具。
 - `project.yml`：XcodeGen 项目描述；已有 Xcode 工程可直接使用。
@@ -59,7 +77,7 @@ bash test_holiday_updates.sh
 
 放假验证独立依据官方通知核对 2026 全年 365 天（33 个放假日、6 个补班日），覆盖三个时区、两种每周起始日、跨年网格、节日与假期区分、未收录年份，以及缺失、损坏、冲突的年度文件。日历测试会把与应用相同的年度资源复制进测试运行目录。
 
-用量验证覆盖 Codex 额度选择、空值与零值、跨日、重复事件、计数重置、分支继承、归档去重及接口分片、并发、错误、超时、进程退出；Claude Code 验证日期边界、请求去重、缓存 Token 和损坏记录。`Tests/VisualQA.swift` 还验证开关默认关闭、持久化状态、单来源/双来源布局与面板高度；`Tests/CalendarVisualQA.swift` 验证每周起始日菜单、保存的选项和浅色/深色月历；两者均不属于应用构建目标。
+用量验证覆盖 Codex 额度选择、空值与零值、跨日、重复事件、计数重置、分支继承、归档去重及接口分片、并发、错误、超时、进程退出；Claude Code 验证日期边界、请求去重、缓存 Token 和损坏记录。`Tests/VisualQA.swift` 还验证开关默认关闭、持久化状态、单来源、双来源及三来源布局与面板高度；`Tests/CalendarVisualQA.swift` 验证每周起始日菜单、保存的选项和浅色/深色月历；两者均不属于应用构建目标。
 
 `Tests/HuangLiVisualQA.swift` 验证完整宜忌、空列表、无数据及各主题的详情展示，并实际触发详情按钮。
 
@@ -107,6 +125,12 @@ bash test_holiday_updates.sh
 - **计划额度**：Claude Code 当前通过交互命令 `/usage` 展示订阅计划用量，但没有供本应用安全静默调用的公开额度接口，因此卡片不伪造剩余百分比，并提示在 Claude Code 内运行 `/usage` 查看。刷新卡片不会启动 Claude 会话或消耗 Token。
 
 接口与口径依据：[Claude Code 成本与用量文档](https://code.claude.com/docs/en/costs)、[Claude Code 状态栏文档](https://code.claude.com/docs/en/statusline)。
+
+### Antigravity
+
+已验证 macOS 桌面版 2.43.1（`com.google.antigravity`）。仅在开启用量功能后查询。应用通过 `~/.gemini/antigravity/daemon/hub_*.json` 匹配当前用户的运行实例，核对进程路径后向本机回环地址发送 `GetUserStatus` 请求，禁止重定向。连接令牌仅在内存中使用，不记录状态响应、凭据或个人信息。日历不启动 Antigravity，不读取对话数据库。
+
+卡片使用 `clientModelConfigs[].quotaInfo` 中的剩余比例和重置时间。同一模型的不同推理档位仅在两项数据均相同时合并。该本地接口可能随桌面版变化，缺失数据时不推算用量或今日 Token。工具与模型选择保存在本机。
 
 ## 黄历来源与规则
 

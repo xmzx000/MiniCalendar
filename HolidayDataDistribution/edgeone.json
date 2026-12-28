@@ -1,0 +1,6 @@
+{
+  "caches": [
+    { "source": "/updates/appcast.xml", "cacheTtl": 300 },
+    { "source": "/updates/v*", "cacheTtl": 2592000 }
+  ]
+}

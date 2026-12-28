@@ -46,3 +46,6 @@ __pycache__/
 /watch_log.sh
 # Legacy bootstrap overwrites the current project and app resources
 /create_project.sh
+
+# Sparkle's bundled installer is part of the pinned framework.
+!Vendor/Sparkle/Sparkle.framework/Versions/B/Updater.app/
